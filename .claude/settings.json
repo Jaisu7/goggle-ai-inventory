@@ -1,0 +1,15 @@
+{
+  "model": "opusplan",
+  "env": { "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet" },
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true
+  }
+}

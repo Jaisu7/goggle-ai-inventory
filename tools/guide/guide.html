@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fastrack Inventory — User guide</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Manrope;src:url(manrope-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Manrope;src:url(manrope-700.woff2) format("woff2");font-weight:700}
+@page{size:A4;margin:16mm 16mm 18mm 16mm}
+@page:first{margin:0}
+:root{--g:#008B50;--gi:#007A46;--side:#14231D;--ink:#17211D;--mut:#5F6B64;--line:#DDE4E0;--warn:#8F5200;--wbg:#FFF6E6;--bg:#F5F7F6}
+*{box-sizing:border-box}
+html{font-family:Manrope,Arial,sans-serif;color:var(--ink);font-size:11pt;line-height:1.55}
+body{margin:0}
+h1,h2,h3,h4{line-height:1.25;break-after:avoid}
+h2{font-size:19pt;margin:0 0 4mm;letter-spacing:-.01em}
+h2 .n{color:var(--g);margin-right:3mm}
+h3{font-size:13pt;margin:7mm 0 2mm}
+h4{font-size:11pt;margin:5mm 0 1mm}
+p{margin:0 0 3mm}
+ol,ul{margin:0 0 3mm;padding-left:6mm}
+li{margin:0 0 1.2mm}
+b,strong{font-weight:700}
+code,.k{font-family:Manrope,Arial,sans-serif;font-weight:700;background:#EEF4F0;border-radius:3px;padding:0 1.2mm;color:#0B4D2E;white-space:nowrap}
+.chapter{break-before:page}
+.lede{font-size:12pt;color:var(--mut);margin-bottom:5mm}
+figure{margin:3mm 0 5mm;break-inside:avoid}
+figure img{display:block;width:auto;max-width:100%;max-height:118mm;margin:0 auto;border:1px solid var(--line);border-radius:3mm}
+.two figure img{max-height:88mm}
+figure.tall img{max-height:200mm}
+figure.mid img{max-height:165mm}
+figure.half img{max-width:62%}
+figure.third img{width:46%}
+figcaption{font-size:9pt;color:var(--mut);margin-top:1.5mm}
+.tip,.warn{break-inside:avoid;border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm;font-size:10.5pt}
+.tip{background:#EAF5EF}
+.tip b:first-child{color:var(--gi)}
+.warn{background:var(--wbg)}
+.warn b:first-child{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:2mm 0 5mm;break-inside:auto}
+th{text-align:left;font-weight:700;border-bottom:1.5px solid var(--ink);padding:1.6mm 2mm}
+td{border-bottom:1px solid var(--line);padding:1.6mm 2mm;vertical-align:top}
+tr{break-inside:avoid}
+.matrix td,.matrix th{text-align:center;padding:1.3mm 1mm}
+.matrix td:first-child,.matrix th:first-child{text-align:left}
+.y{color:var(--gi);font-weight:700}.no{color:#B8C2BC}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding-left:9mm;margin-bottom:2.2mm}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.2mm;width:6mm;height:6mm;border-radius:50%;background:var(--gi);color:#fff;font-size:8.5pt;font-weight:700;display:grid;place-items:center}
+.who{display:inline-block;font-size:8.5pt;font-weight:700;color:var(--gi);background:#EAF5EF;border-radius:10px;padding:.4mm 2.5mm;margin-left:2mm;vertical-align:middle}
+/* cover */
+.cover{height:297mm;background:var(--side);color:#E8F1EC;padding:28mm 22mm;display:flex;flex-direction:column;break-after:page}
+.cover img.logo{width:30mm}
+.cover .brand{margin-top:6mm;font-weight:700;letter-spacing:.08em;font-size:11pt;color:#fff}
+.cover .brand small{display:block;letter-spacing:0;font-weight:400;color:#9DB3A7;font-size:10pt;margin-top:1mm}
+.cover h1{font-size:40pt;margin:auto 0 5mm;color:#fff;letter-spacing:-.02em;line-height:1.05}
+.cover .sub{font-size:14pt;color:#BFD3C8;max-width:140mm}
+.cover .meta{margin-top:18mm;font-size:10pt;color:#9DB3A7;border-top:1px solid #2C4438;padding-top:5mm}
+.toc{columns:2;column-gap:10mm;font-size:10.5pt}
+.toc div{break-inside:avoid;margin-bottom:2mm}
+.toc b{color:var(--g);display:inline-block;width:7mm}
+.card{border:1px solid var(--line);border-radius:3mm;padding:3.5mm 4mm;break-inside:avoid;margin-bottom:4mm}
+.card h4{margin-top:0}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm;margin:3mm 0 5mm}
+.flow div{background:var(--bg);border-radius:3mm;padding:3mm;font-size:9.5pt;break-inside:avoid}
+.flow div b{display:block;color:var(--gi);font-size:10pt;margin-bottom:1mm}
+</style>
+</head>
+<body>
+
+<section class="cover">
+ <img class="logo" src="fasttrack_logo.svg" alt="">
+ <div class="brand">FASTRACK METALLIC<small>Engineered in Steel · with PROMED</small></div>
+ <h1>Fastrack Inventory<br>User guide</h1>
+ <p class="sub">What every part of the sheet inventory and laser system does, who uses it, and how to use it, step by step.</p>
+ <div class="meta">Version of 7 December 2026 · the app as built at that date (commit 44b661a) · runs on the factory network only</div>
+</section>
+
+<section>
+ <h2>Contents</h2>
+ <div class="toc">
+  <div><b>1</b>What the system does</div>
+  <div><b>2</b>Signing in</div>
+  <div><b>3</b>Who can do what</div>
+  <div><b>4</b>Finding your way around</div>
+  <div><b>5</b>The dashboard</div>
+  <div><b>6</b>At the laser: the Laser Workspace</div>
+  <div><b>7</b>Jobs and the laser queue</div>
+  <div><b>8</b>Full sheets: inventory, Stock In, counts</div>
+  <div><b>9</b>Leftover sheets</div>
+  <div><b>10</b>Between Fastrack and PROMED</div>
+  <div><b>11</b>Records: movement, reports, activity</div>
+  <div><b>12</b>Setting up: catalog, settings, users, backups</div>
+  <div><b>13</b>Notices and alerts</div>
+  <div><b>14</b>When something goes wrong</div>
+  <div><b>15</b>One-page cheat sheet per person</div>
+ </div>
+
+</section>
+<section class="chapter">
+ <h2><span class="n">1</span>What the system does</h2>
+ <p class="lede">One place for both companies' sheet metal: every full sheet on racks A, B and C, every reusable leftover in sections L1 to L5, the laser queue, and the sheets Fastrack and PROMED lend each other.</p>
+ <h3>The working day in five steps</h3>
+ <div class="flow">
+  <div><b>1 Job comes in</b>Aneesh, Jithin or Jaise check if a full sheet or a leftover can do it.</div>
+  <div><b>2 Add the job</b>Program number from Lantek, job name, thickness, size, sheets, dispatch date, priority.</div>
+  <div><b>3 The queue</b>Decides what is cut first. The office sets the order.</div>
+  <div><b>4 Cut</b>The operator takes the sheet, cuts it and taps <b>Cut done</b>. One sheet leaves stock.</div>
+  <div><b>5 Done</b>When the last sheet of a job is cut, the designer and the office are told.</div>
+ </div>
+ <h3>Words used in the app</h3>
+ <table>
+  <tr><th style="width:30%">Word</th><th>Meaning</th></tr>
+  <tr><td><b>Full sheet</b></td><td>A whole sheet (4×8, 4×10 or 5×10 ft) on a rack shelf. Counted per shelf, not numbered one by one.</td></tr>
+  <tr><td><b>Rack, shelf</b></td><td>Racks A, B, C. Each shelf has a code like <code>A0</code> or <code>B5</code>. Only full sheets live on racks.</td></tr>
+  <tr><td><b>Leftover</b></td><td>A usable piece left after a cut. Each gets a name from its material and thickness, <code>FT-SS1-4</code>, <code>FT-MS3-2</code>…, written on it with a marker and never reused, and a place in section <code>L1</code> to <code>L5</code>.</td></tr>
+  <tr><td><b>Job, program</b></td><td>A job is the customer order number (for example <code>1000-110-11</code>). A job has one or more Lantek programs; a program can need several sheets.</td></tr>
+  <tr><td><b>Company</b></td><td>Every sheet and every job belongs to Fastrack or PROMED.</td></tr>
+  <tr><td><b>Loan</b></td><td>Sheets one company takes from the other. The system keeps the balance until they are paid back.</td></tr>
+  <tr><td><b>Low stock</b></td><td>A sheet type at or below its minimum (2 sheets unless set otherwise).</td></tr>
+ </table>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">2</span>Signing in</h2>
+ <p class="lede">Each person has their own sign-in name and password. Everything they do is recorded against their name.</p>
+ <div class="two">
+  <div>
+   <h3 style="margin-top:0">Sign-in names: name@role</h3>
+   <p>The sign-in name is the person's name, then <b>@</b>, then their role: <code>siva@operator</code>, <code>biju@designer</code>, <code>franklin@store</code>. Typing just the name (<code>siva</code>) also works, as long as only one person has that name.</p>
+   <ol class="steps">
+    <li>Open the factory server's address in Chrome. The Admin gives it to you; it ends in <code>:3001</code>, for example <code>http://192.168.1.20:3001</code>. Bookmark it.</li>
+    <li>Type your sign-in name and password, then <b>Sign in</b>. <b>Show</b> lets you check what you typed.</li>
+    <li>The very first time, type the temporary password the Admin gave you, then choose your own: at least 12 characters. A short sentence you will remember works well.</li>
+   </ol>
+  </div>
+  <figure><img src="img/01-signin.jpg" alt=""><figcaption>The sign-in screen.</figcaption></figure>
+ </div>
+ <table>
+  <tr><th>Person</th><th>Sign in as</th><th>Role</th></tr>
+  <tr><td>Jaise</td><td><code>jaise@admin</code></td><td>Admin: everything, plus accounts, racks and backups</td></tr>
+  <tr><td>Jithin</td><td><code>jithin@manager</code></td><td>Manager</td></tr>
+  <tr><td>Aneesh</td><td><code>aneesh@programmer</code></td><td>Laser programmer and sheet manager (same rights as Manager)</td></tr>
+  <tr><td>Franklin</td><td><code>franklin@store</code></td><td>Store manager</td></tr>
+  <tr><td>Amal, Biju, Arun, Kiran</td><td><code>amal@designer</code>, <code>biju@designer</code>, <code>arun@designer</code>, <code>kiran@designer</code></td><td>Designers</td></tr>
+  <tr><td>Rahul, Siva, Jishan, Satya</td><td><code>rahul@operator</code>, <code>siva@operator</code>, <code>jishan@operator</code>, <code>satya@operator</code></td><td>Laser operators (laser PC)</td></tr>
+  <tr><td>Stemil</td><td><code>stemil@accountant</code></td><td>Accountant, read-only</td></tr>
+  <tr><td>Prasad, Naveen</td><td><code>prasad@owner</code>, <code>naveen@owner</code></td><td>Owners, read-only</td></tr>
+ </table>
+ <div class="two"> <div class="tip"><b>Shared PCs.</b> On the laser PC and other shared computers, use <b>Switch employee</b> (top right, under your name) when you finish, so the next person signs in as themselves. Operators are signed out by themselves after 20 minutes without use.</div>
+ <div class="warn"><b>Forgot your password, or locked out?</b> After several wrong tries the system makes you wait 15 minutes. Ask Jaise (Admin) to reset it under <b>Users</b>; you then choose a new one at the next sign-in.</div></div>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">3</span>Who can do what</h2>
+ <p class="lede">Everyone sees the same screens laid out the same way. What changes is which parts and buttons appear: the system only shows what that person is allowed to use.</p>
+ <table class="matrix">
+  <tr><th style="width:34%">What</th><th>Owner</th><th>Manager · Admin · Programmer</th><th>Store</th><th>Designer</th><th>Accountant</th><th>Operator</th></tr>
+  <tr><td>Dashboard, stock, leftovers</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+  <tr><td>Laser Workspace: Cut done, Sheet ruined, Report a problem</td><td class="no">–</td><td class="y">from the queue</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="y">✓</td></tr>
+  <tr><td>See the laser queue and jobs</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="y">✓</td></tr>
+  <tr><td>Add jobs, change priority, solve laser problems</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Receive sheets (Stock In), import from Excel</td><td class="no">–</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Count a rack</td><td class="no">–</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Name a leftover</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="y">✓</td></tr>
+  <tr><td>Ask to borrow sheets</td><td class="no">–</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Approve loans and count differences</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>See the loan balance between companies</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td></tr>
+  <tr><td>Stock movement history</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td></tr>
+  <tr><td>Correct a delivery booked to the wrong rack</td><td class="no">–</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Reports (day to year, Excel, PDF)</td><td class="y">✓</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td></tr>
+  <tr><td>Activity log</td><td class="y">✓</td><td class="y">Manager, Admin</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Catalog (materials, thicknesses, sizes) and Settings</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Racks, shelves, leftover sections</td><td class="no">–</td><td class="y">Admin only</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+  <tr><td>Users and Backups</td><td class="no">–</td><td class="y">Admin only</td><td class="no">–</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+ </table>
+ <div class="tip"><b>Owners and the accountant are read-only.</b> They see everything they need, and nothing they do can change stock.</div>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">4</span>Finding your way around</h2>
+ <figure><img src="img/02-dashboard-top.jpg" alt=""><figcaption>The frame around every page: the side menu on the left, the top bar across the top.</figcaption></figure>
+ <h3>The side menu</h3>
+ <ul>
+  <li>Pages are grouped: <b>Laser work</b>, <b>Stock</b>, <b>Between companies</b>, <b>Records</b>, <b>Setup</b>. You only see the pages you may use.</li>
+  <li>Click the <b>Fastrack logo</b> at the top to go back to your home screen from anywhere.</li>
+  <li>A red number next to <b>Approvals</b> means something is waiting for a decision.</li>
+  <li><b>Collapse menu</b> (bottom) shrinks the menu to icons to give the page more room. Point at an icon to see its name. The computer remembers your choice.</li>
+ </ul>
+ <div class="two">
+  <figure><img src="img/08-slim-menu.jpg" alt=""><figcaption>The slim menu, with a page name shown on hover.</figcaption></figure>
+  <figure><img src="img/03-search.jpg" alt=""><figcaption>Search finds jobs, leftovers, sheets and pages.</figcaption></figure>
+ </div>
+ <h3>The top bar</h3>
+ <ul>
+  <li><b>Page title and today's date.</b></li>
+  <li><b>Search</b>: type a job number (<code>1000-110</code>), a leftover (<code>ft ss1 4</code>), a material and thickness (<code>ss304 1.2</code>), a rack (<code>B5</code>) or a page name. Use the arrow keys and Enter, or click a result. <b>Ctrl + K</b> jumps to the search box from anywhere.</li>
+  <li><b>Live / Offline</b>: green means the screen is connected and updates by itself. See chapter 14 if it says Offline.</li>
+  <li><b>Bell</b>: your notices. See chapter 13.</li>
+  <li><b>Your name</b>: opens <b>Change password</b> and <b>Switch employee</b> (sign out).</li>
+ </ul>
+ <div class="two">
+  <figure><img src="img/04-bell.jpg" alt=""><figcaption>The bell: latest notices and background alerts.</figcaption></figure>
+  <figure><img src="img/05-profile.jpg" alt=""><figcaption>Your name: change password or switch employee.</figcaption></figure>
+ </div>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">5</span>The dashboard</h2>
+ <p class="lede">Your home screen. Everyone's dashboard is built the same way, but each person sees only what their job needs. Operators get the Laser Workspace instead (chapter 6).</p>
+ <h3>The same six steps, top to bottom</h3>
+ <div class="flow" style="grid-template-columns:repeat(6,1fr)">
+  <div><b>1 Greeting</b>Your main buttons.</div>
+  <div><b>2 Four cards</b>Your key numbers. Click one to go to its page.</div>
+  <div><b>3 Alerts</b>Only when something waits for you.</div>
+  <div><b>4 Work row</b>Two boxes for your daily work.</div>
+  <div><b>5 Pictures</b>Charts or the rack map.</div>
+  <div><b>6 Lists</b>A main list, with small boxes beside it.</div>
+ </div>
+ <p>A part you don't need is left out and the rest moves up. The screen refreshes by itself when something changes.</p>
+ <h3>Office: Jaise, Jithin, Aneesh</h3>
+ <figure class="tall"><img src="img/02-dashboard-full.jpg" alt=""><figcaption>Jaise's dashboard after a working day of demo data.</figcaption></figure>
+</section>
+<section>
+ <table>
+  <tr><th style="width:26%">Part</th><th>What it tells you, and what you can do</th></tr>
+  <tr><td><b>Buttons</b></td><td><b>Register new sheets</b> and <b>Add a job</b>.</td></tr>
+  <tr><td><b>Total sheets</b></td><td>Full sheets on the racks, both companies, with this week's sheets in and out.</td></tr>
+  <tr><td><b>Available</b></td><td>What stays free for new jobs after the queue takes what it needs.</td></tr>
+  <tr><td><b>Queue needs</b></td><td>Sheets the laser queue still has to cut. Amber or red when a line is short or needs a loan.</td></tr>
+  <tr><td><b>Low stock</b></td><td>Sheet types at or below their minimum. Click to see where they are.</td></tr>
+  <tr><td><b>Problems from the laser</b></td><td>What an operator reported. Fix it, then <b>Mark solved</b>; the operator is told.</td></tr>
+  <tr><td><b>Needs your approval</b></td><td>Loan requests and count differences, when any wait. Approve or reject right there.</td></tr>
+  <tr><td><b>Needs attention</b></td><td>Queued jobs without enough sheets (with <b>Borrow</b> or <b>Register sheets</b>), and jobs due today or late.</td></tr>
+  <tr><td><b>Next on the laser</b></td><td>The next programs in cutting order.</td></tr>
+  <tr><td><b>Stock by material</b></td><td>Ring chart of full sheets per material, with counts and percentages.</td></tr>
+  <tr><td><b>Thickness summary</b></td><td>Bars per thickness, split Fastrack / PROMED.</td></tr>
+  <tr><td><b>Rack occupancy</b></td><td>Every shelf of racks A, B, C. Green holds sheets, orange holds a low-stock line, grey is empty. <b>Click a shelf</b> to see what is on it.</td></tr>
+  <tr><td><b>Recent stock activity</b></td><td>Deliveries, cuts, ruined sheets, loans and corrections. Search, filter, sort by clicking a column name, <b>Details</b> on a line, <b>View all</b> for the full history.</td></tr>
+  <tr><td><b>Beside it</b></td><td>Low stock (click a line for where it is and what to do), Between the companies, Leftovers by section. Jaise also gets <b>System</b>: backups and accounts not set up yet.</td></tr>
+ </table>
+ <div class="two">
+  <figure><img src="img/06-shelf-drawer.jpg" alt=""><figcaption>Clicking a shelf opens what is on it.</figcaption></figure>
+  <figure><img src="img/07-lowstock-drawer.jpg" alt=""><figcaption>Clicking a low-stock line opens where it is and what to do.</figcaption></figure>
+ </div>
+</section>
+<section class="chapter">
+ <h3 style="margin-top:0">Store: Franklin</h3>
+ <figure class="mid"><img src="img/32-store-full.jpg" alt=""><figcaption>Franklin's dashboard.</figcaption></figure>
+ <ul>
+  <li><b>Buttons:</b> Register new sheets, Count a rack.</li>
+  <li><b>Cards:</b> Total sheets, Low stock, Leftovers on the shelf, Counts waiting (his counts the manager has not checked yet).</li>
+  <li><b>Work row:</b> <b>Short for the queue</b> (what to register or borrow) and <b>Last deliveries</b>.</li>
+  <li><b>Pictures:</b> Rack occupancy and Leftovers by section.</li>
+  <li><b>Lists:</b> Recent stock activity, with Low stock and Between the companies.</li>
+ </ul>
+</section>
+<section class="chapter">
+ <h3 style="margin-top:0">Designers: Amal, Biju, Arun, Kiran</h3>
+ <figure class="mid"><img src="img/30-designer-full.jpg" alt=""><figcaption>A designer's dashboard.</figcaption></figure>
+ <ul>
+  <li><b>Button:</b> My jobs.</li>
+  <li><b>Cards:</b> My jobs at the laser, Sheets cut on my jobs, Due today or late, Finished this week.</li>
+  <li><b>Work row:</b> <b>My jobs at the laser</b> with a progress bar per job, and Next on the laser.</li>
+  <li><b>Lists:</b> <b>Finished, gone for bending</b>, with Low stock beside it.</li>
+ </ul>
+</section>
+<section class="chapter">
+ <h3 style="margin-top:0">Owners: Prasad, Naveen</h3>
+ <figure class="mid"><img src="img/33-owner-full.jpg" alt=""><figcaption>An owner's dashboard. Read only.</figcaption></figure>
+ <ul>
+  <li><b>Button:</b> Reports.</li>
+  <li><b>Cards:</b> Sheets cut this week compared with last week, Late jobs, Ruined this week, Total sheets.</li>
+  <li><b>Work row:</b> Laser this week (chart), Late or due today.</li>
+  <li><b>Pictures:</b> Stock by material, Thickness summary.</li>
+  <li><b>Lists:</b> Between the companies, Low stock.</li>
+ </ul>
+</section>
+<section class="chapter">
+ <h3 style="margin-top:0">Accounts: Stemil</h3>
+ <figure class="mid"><img src="img/31-accountant-full.jpg" alt=""><figcaption>The accountant's dashboard. Read only.</figcaption></figure>
+ <ul>
+  <li><b>Button:</b> Reports.</li>
+  <li><b>Cards:</b> Owed between companies, Received this month, Cut this month, Ruined this month.</li>
+  <li><b>Work row:</b> Between the companies with the full ledger (who owes whom, which sheet), and <b>Downloads</b>: this month's usage in Excel or PDF, stock on hand today in Excel.</li>
+  <li><b>Pictures:</b> Stock by material.</li>
+  <li><b>Lists:</b> Recent stock activity.</li>
+ </ul>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">6</span>At the laser: the Laser Workspace<span class="who">Operators</span></h2>
+ <p class="lede">Built for the PC at the laser. It shows one thing: the job to <b>CUT THIS FIRST</b>. The office sets the order; when a sheet is missing or damaged, the operator can choose another job with <b>Cut this now</b>.</p>
+ <figure><img src="img/40-laser.jpg" alt=""><figcaption>The job on the left; where the sheet came from and the buttons on the right.</figcaption></figure>
+ <h3>Cutting a sheet</h3>
+ <ol class="steps">
+  <li>Read the card: job number, company, program, material, thickness, size, and how many sheets are cut so far.</li>
+  <li>Take the sheet. Under <b>Where is the sheet from?</b> click the rack you took it from, or the leftover (<code>FT-…</code>), or type the name written on the piece. If the right size is out, a <b>bigger sheet</b> of the same material and thickness is offered: cut it and keep the rest as a leftover.</li>
+  <li>Cut it on the laser.</li>
+  <li>Click <b>Cut done</b>. One sheet comes off stock now, not before. A green ring shows the new count.</li>
+  <li>If a usable piece is left over, the screen moves to <b>Is there a usable leftover from this cut?</b> Measure it, type width and length, choose a section, click <b>Name this leftover</b>, then write the name, material, thickness and size shown on the piece with a marker. If there is no leftover, click <b>No leftover, close</b>.</li>
+ </ol>
+ <div class="two">
+  <figure><img src="img/41-laser-picked.jpg" alt=""><figcaption>Rack A0 chosen: Cut done is ready.</figcaption></figure>
+  <figure><img src="img/43-leftover-form.jpg" alt=""><figcaption>After the cut: name the leftover, or close.</figcaption></figure>
+ </div>
+ <div class="warn"><b>The other company's rack.</b> If you pick a rack that belongs to the other company, an orange warning appears and the button says <b>borrows 1 sheet from …</b>. Confirming records a loan between Fastrack and PROMED and tells the managers. Pick your own company's rack if there is one. The system never picks the other company's rack for you.</div>
+</section>
+<section>
+ <h3>A sheet got ruined</h3>
+ <ol class="steps">
+  <li>Choose where the sheet came from, then click <b>Sheet ruined</b>.</li>
+  <li>Type what happened (for example <i>head crashed</i>), then <b>Confirm: sheet ruined</b>.</li>
+  <li>The sheet comes off stock and is recorded as scrap. It does <b>not</b> count as cut, so the program still needs a replacement sheet.</li>
+ </ol>
+ <h3>Something stops you: Report a problem</h3>
+ <ol class="steps">
+  <li>Click <b>Report a problem</b>.</li>
+  <li>Pick what it is: sheet not in the rack, problem with the program, machine problem, problem with this website, or other. Add a note if it helps.</li>
+  <li><b>Send to the office</b>. Jithin, Jaise and Aneesh are told at once, and you are told when they solve it.</li>
+  <li>Sheet not in the rack, a problem with the program, or other: the program is <b>set aside</b> at the end of the queue and the next one comes up, so the laser never waits. If the sheet arrives, pick it from <b>Next in the queue</b> with <b>Cut this now</b>; finishing it closes the problem. A machine or website problem stops everything until the office answers.</li>
+ </ol>
+ <div class="two">
+  <figure><img src="img/44-report-problem.jpg" alt=""><figcaption>Report a problem.</figcaption></figure>
+  <figure><img src="img/46-ruined.jpg" alt=""><figcaption>Sheet ruined, with a reason.</figcaption></figure>
+ </div>
+ <div class="tip"><b>The buttons always stay on screen.</b> However many racks are listed, Cut done, Sheet ruined and Report a problem stay in view. <b>Next in the queue</b>, under the card, shows what comes after. If the sheet for the card is missing or damaged, <b>Cut this now</b> on another line puts that job on the card; the office sees it as cut out of order.</div>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">7</span>Jobs and the laser queue<span class="who">Office</span></h2>
+ <h3>Adding a job</h3>
+ <ol class="steps">
+  <li>Open <b>Jobs</b> (or <b>Add a job</b> on the dashboard).</li>
+  <li>Choose the <b>company</b> whose job it is, type the <b>job name</b> exactly as Lantek prints it, the <b>dispatch date</b>, and the <b>designer</b> who should be told when it is cut.</li>
+  <li>One line per Lantek program: program number, grade, thickness, size, number of sheets, priority. <b>+ Add program</b> adds another line. Each line shows what is in stock right now.</li>
+  <li>Optional: keep a specific leftover for a program. A kept piece cannot be used by another job.</li>
+  <li><b>Add job to queue</b>.</li>
+ </ol>
+ <figure><img src="img/45-oos-alert.jpg" alt=""><figcaption>Not enough sheets: the system warns before the job goes in.</figcaption></figure>
+ <div class="warn"><b>Out of stock.</b> If there are not enough sheets, a red box lists what is missing. <b>Add the job anyway</b> puts it in the queue marked <i>Out of stock</i>; <b>Go back</b> lets you change it first.</div>
+ <h3>The queue: what gets cut first</h3>
+ <p>The order is <b>priority</b> (Urgent, High, Normal, Low), then the order the office sets, then dispatch date. A job dispatching today becomes Urgent by itself and stays above the others. Programs set aside with a problem from the laser go to the end until it is solved.</p>
+</section>
+<section>
+ <figure><img src="img/10-queue.jpg" alt=""><figcaption>The laser queue, with a reported problem on its line.</figcaption></figure>
+ <ul>
+  <li><b>▲ ▼</b> move a line up or down, <b>Top</b> makes it the one to cut first. Moving into another priority takes that priority. Only the office can.</li>
+  <li><b>Change priority</b> with the drop-down on a line.</li>
+  <li><b>Edit</b> corrects a program: number, grade, thickness, size, sheets. After a problem with the program, upload the corrected program to the machine, then tick <b>Mark the laser problem solved</b> and save; the operator is told. The sheet cannot change once a sheet of it is cut.</li>
+  <li><b>Both companies / Fastrack / PROMED</b> filters the list.</li>
+  <li>A line with a problem from the laser shows it, with <b>Mark solved</b> (and <b>Edit program</b> for a program problem).</li>
+  <li><b>Cut done…</b> on a line lets the office confirm a cut too (for example when the operator could not), with the same choices as at the laser.</li>
+ </ul>
+ <h3>Following jobs</h3>
+ <p>The list under <b>Jobs</b> shows open, cutting-completed and cancelled jobs, with progress per program. When the last sheet of a job is cut, the designer and the office get a notice: the job is cut and gone for bending.</p>
+ <figure><img src="img/11-jobs.jpg" alt=""><figcaption>The Jobs page.</figcaption></figure>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">8</span>Full sheets: inventory, Stock In, counts</h2>
+ <h3>Sheet Inventory</h3>
+ <p>Every sheet type on every shelf, per company, with how many are there. Read-only: stock only changes through deliveries, cuts, loans, counts and corrections, so every change has a record.</p>
+ <figure><img src="img/12-sheets.jpg" alt=""><figcaption>Sheet Inventory.</figcaption></figure>
+ <h3>Stock In: receiving a delivery<span class="who">Store, office</span></h3>
+ <ol class="steps">
+  <li>Open <b>Stock In</b> (or <b>Register new sheets</b> on the dashboard). The <b>Receive sheets</b> tab is open.</li>
+  <li>Choose company, material, thickness, size and the <b>rack</b> you put them on. Type the quantity and, if you like, the delivery note number.</li>
+  <li><b>Add full sheets</b>. Stock goes up at once and the delivery is in the history.</li>
+ </ol>
+ <p><b>Opening stock</b> (office only) is for the first count when the system starts, not for deliveries.</p>
+</section>
+<section>
+ <div class="two">
+  <figure><img src="img/14-stockin.jpg" alt=""><figcaption>Stock In: Receive sheets.</figcaption></figure>
+  <figure><img src="img/15-import.jpg" alt=""><figcaption>Stock In: Import from Excel.</figcaption></figure>
+ </div>
+ <h3>Import from Excel</h3>
+ <ol class="steps">
+  <li>On <b>Stock In</b>, open the <b>Import from Excel</b> tab and click <b>Download Excel template</b>.</li>
+  <li>Fill one row per company, material, thickness, size and rack.</li>
+  <li>Choose the file and whether it is a <b>new delivery</b> or <b>opening stock</b>.</li>
+  <li>Check the preview. Every bad row is listed with its row number and the reason. If any row has a problem, nothing is imported; fix the file and try again.</li>
+ </ol>
+ <h3>Booked to the wrong rack? Correct it</h3>
+ <ol class="steps">
+  <li>Open <b>Stock Movement</b>, find the delivery, click <b>Correct</b>.</li>
+  <li>Type why, then <b>Confirm</b>. Those sheets come off that rack; the correction is kept in the activity log.</li>
+  <li>Receive them again on the right rack.</li>
+ </ol>
+ <h3>Stock Count<span class="who">Store, office</span></h3>
+ <ol class="steps">
+  <li>Open <b>Stock Count</b>, choose the rack line, type the sheets you counted. If it differs from the system, add a note.</li>
+  <li><b>Save count</b>. A matching count is recorded straight away. A different count waits for a manager's approval before stock changes.</li>
+ </ol>
+ <figure><img src="img/16-count.jpg" alt=""><figcaption>Stock Count, with one difference waiting for approval.</figcaption></figure>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">9</span>Leftover sheets</h2>
+ <p class="lede">Every reusable piece has a name from its material and thickness (<code>FT-SS1-4</code>, <code>FT-MS3-2</code>…, never reused), written on it with a marker, a size in mm and a section <code>L1</code>–<code>L5</code>. Leftovers never go on the full-sheet racks.</p>
+ <figure><img src="img/13-leftovers.jpg" alt=""><figcaption>Leftover Sheets: search and filter, then act on a piece.</figcaption></figure>
+</section>
+<section>
+ <h3>Does a leftover fit my part?</h3>
+ <ol class="steps">
+  <li>Choose the material and thickness, type the part's width and length in mm.</li>
+  <li><b>Find smallest fit</b>. The system offers the smallest piece that is big enough, with the safety margin added for the cut width and clamps (10 mm unless changed in Settings).</li>
+ </ol>
+ <h3>Naming a new leftover</h3>
+ <ol class="steps">
+  <li>Under <b>Name a new leftover</b>, choose material and thickness, type width and length, choose the section.</li>
+  <li><b>Name this leftover</b>. The system gives the next name for that material and thickness: <code>FT-SS05-1</code> is SS304 0.5 mm, <code>FT-MS3-2</code> is MS 3 mm, <code>FT-AL2-1</code> aluminium 2 mm, <code>FT-SS316-12-1</code> SS316 1.2 mm.</li>
+  <li>Write the name, material, thickness and size on the piece with a marker, exactly as the screen shows, and put it in that section. Material and thickness stay chosen for the next piece.</li>
+ </ol>
+ <h3>Find a piece by its name</h3>
+ <p>Under <b>Find by name</b>, type the name written on the piece (<code>ft ss1 4</code> and <code>FT-SS1-4</code> are the same), then <b>Find this piece</b>.</p>
+ <h3>On each piece in the list</h3>
+ <ul>
+  <li><b>Move to…</b> another section.</li>
+  <li><b>Correct size</b> if it was measured wrong.</li>
+  <li><b>Scrap</b> (office only) when it can no longer be used. Its name is never given to another piece.</li>
+ </ul>
+ <p>Use <b>On the shelf</b> and <b>Used or scrapped</b> to switch lists, and the filters for material, thickness and section.</p>
+ <div class="tip"><b>Kept for a job.</b> A piece the office keeps for a program shows as kept; nobody else can take it unless a manager overrides it, and that is logged.</div>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">10</span>Between Fastrack and PROMED</h2>
+ <p class="lede">The two companies lend each other sheets. The system keeps the balance so nobody has to remember.</p>
+ <h3>Asking to borrow<span class="who">Store, office</span></h3>
+ <ol class="steps">
+  <li>Open <b>Intercompany Loans</b>, <b>Ask to borrow sheets</b>: who borrows, from whom, material, thickness, size, how many, and why.</li>
+  <li>A manager approves it under <b>Approvals</b>, choosing the rack the sheets come from. The sheets move to the borrowing company.</li>
+ </ol>
+ <p>A loan also happens by itself when the laser cuts from the other company's rack (chapter 6). It shows as <i>self-approved</i>, and the managers are told.</p>
+ <h3>Paying back</h3>
+ <ol class="steps">
+  <li>On the open loan, choose the rack and click <b>Pay back</b>. Part payments are fine.</li>
+  <li>A manager confirms the repayment under <b>Approvals</b>. The balance goes down.</li>
+ </ol>
+ <figure><img src="img/17-loans.jpg" alt=""><figcaption>Intercompany Loans: who owes what, open loans and history.</figcaption></figure>
+</section>
+<section>
+ <h3>Approvals<span class="who">Manager, Admin, Programmer</span></h3>
+ <p>Loan requests, repayments and stock-count differences wait here. The number on the menu says how many. Approve, or reject with a reason. Counts that are out of date (the stock changed since the count) are refused, so nothing is approved against old numbers.</p>
+ <figure><img src="img/18-approvals.jpg" alt=""><figcaption>Approvals: a loan request and a count difference.</figcaption></figure>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">11</span>Records: movement, reports, activity</h2>
+ <h3>Stock Movement</h3>
+ <p>Every change to full-sheet stock, newest first: received, opening stock, cut, scrapped, loans, repayments, count corrections and receipt corrections, with who did it, which job, and notes.</p>
+ <figure><img src="img/19-movement.jpg" alt=""><figcaption>Stock Movement.</figcaption></figure>
+ <h3>Reports<span class="who">Owner, office, accountant</span></h3>
+ <ol class="steps">
+  <li>Choose the period: <b>Day, Month, 3 months, 6 months, Year</b>, and a date in it.</li>
+  <li>Read the totals: sheets cut, received, leftovers made and used, owed between companies; daily charts; a table by material; the top jobs by sheets cut.</li>
+  <li>Download it as <b>Excel</b> or <b>PDF</b>, or the <b>Inventory list (Excel)</b> of stock on hand today.</li>
+ </ol>
+</section>
+<section>
+ <figure><img src="img/20-reports.jpg" alt=""><figcaption>Reports for a month.</figcaption></figure>
+ <h3>Activity Log<span class="who">Owner, Manager, Admin</span></h3>
+ <p>Every account, catalog, job, priority and approval change, with who did it and when. One-click filters show <b>Self-approved</b> actions, <b>Reopened programs</b>, <b>Scrapped sheets</b>, <b>Reserved leftover taken</b> and <b>Receipt corrections</b>.</p>
+ <figure><img src="img/21-activity.jpg" alt=""><figcaption>Activity Log with its quick filters.</figcaption></figure>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">12</span>Setting up: catalog, settings, users, backups</h2>
+ <h3>Catalog<span class="who">Office; racks Admin only</span></h3>
+ <ul>
+  <li><b>Materials, thicknesses, sheet sizes</b>: add new ones; <b>Retire</b> one that is no longer used (only when no sheets of it are recorded).</li>
+  <li><b>Racks and shelves</b> (Admin): add a shelf to a rack, add a new rack, add the next leftover section, <b>Delete</b> a shelf. A shelf that holds sheets cannot be deleted; one that was used before is hidden instead, so old reports stay correct.</li>
+ </ul>
+ <figure><img src="img/22-catalog.jpg" alt=""><figcaption>Catalog.</figcaption></figure>
+</section>
+<section>
+ <h3>Settings<span class="who">Office</span></h3>
+ <ul>
+  <li><b>Leftover safety margin</b>: how much bigger than the part a leftover must be (10 mm is normal).</li>
+  <li><b>Low-stock level, all materials</b>: the warning level (2 sheets unless changed).</li>
+  <li><b>Low-stock level per material</b>: your own minimum for one material, thickness and size.</li>
+ </ul>
+ <figure><img src="img/23-settings.jpg" alt=""><figcaption>Settings.</figcaption></figure>
+ <h3>Users<span class="who">Admin</span></h3>
+ <ol class="steps">
+  <li>Type the person's full name and choose the role. The <b>sign-in name</b> fills itself in as name@role; change it if two people share a name.</li>
+  <li>Type a temporary password (12+ characters), <b>Create account</b>, and give it to the person. They must choose their own at first sign-in.</li>
+  <li>On the list: change a role (a name@role sign-in name follows the new role), <b>Reset password</b>, <b>Deactivate</b> someone who leaves. A deactivated person is signed out at once.</li>
+ </ol>
+</section>
+<section>
+ <figure><img src="img/24-users.jpg" alt=""><figcaption>Users.</figcaption></figure>
+ <h3>Backups<span class="who">Admin</span></h3>
+ <p>Shows the latest backups. The dashboard's <b>System</b> box turns red when there is no recent backup. Backups run every night once they are set up on the office PC; the page lists the exact commands for backing up now, the nightly task, copying to another drive, and restoring.</p>
+ <div class="warn"><b>Keep a copy off the PC.</b> A backup on the same computer does not help if that computer fails. Copy backups to a USB drive or another computer.</div>
+ <figure><img src="img/25-backups.jpg" alt=""><figcaption>Backups.</figcaption></figure>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">13</span>Notices and alerts</h2>
+ <p>The system tells people what concerns them: designers and the office when cutting of their job is completed, the office when the laser reports a problem, operators when it is solved, managers about loans.</p>
+ <ul>
+  <li>The <b>bell</b> shows how many are unread. Open it for the latest; <b>Mark all as read</b>; <b>See all notices</b> for the full list.</li>
+  <li>The <b>tab title</b> shows the unread count, like <i>(1) Fastrack Inventory</i>, and flashes the news when the tab is in the background.</li>
+  <li><b>Alert me in the background</b> (in the bell): switch it on once on your PC to also get a chime and a Windows pop-up while you work in other programs. Click the pop-up to open the notices.</li>
+ </ul>
+ <div class="warn"><b>Windows pop-ups need the secure (https) address.</b> Until the factory server has an https certificate, the chime and the flashing tab title still work; the bell explains why pop-ups are off.</div>
+ <figure class="half"><img src="img/26-notices.jpg" alt=""><figcaption>The full list of notices.</figcaption></figure>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">14</span>When something goes wrong</h2>
+ <table>
+  <tr><th style="width:34%">What you see</th><th>What to do</th></tr>
+  <tr><td><b>Offline</b> in the top bar, or "Connection lost — reconnecting…"</td><td>The network dropped. Wait: the screen refreshes by itself when it is back. Do not enter again what you already saved. If it stays offline, check the PC's network cable or Wi-Fi, then tell Jaise.</td></tr>
+  <tr><td>"That username or password is not right"</td><td>Check for a typo (Show password helps). Use name@role. After several tries you must wait 15 minutes, or ask the Admin to reset your password.</td></tr>
+  <tr><td>The sheet is not in the rack the screen says</td><td>Operator: <b>Report a problem</b> → Sheet not in the rack. Office: check the rack, then do a <b>Stock Count</b> so the system matches the shelf.</td></tr>
+  <tr><td>A delivery went into the wrong rack</td><td><b>Stock Movement</b> → <b>Correct</b> with a reason, then receive again on the right rack.</td></tr>
+  <tr><td>A job has no sheets ("Out of stock")</td><td>Register a delivery, borrow from the other company, or use a leftover. The queue line shows Out of stock until there are sheets.</td></tr>
+  <tr><td>"Not permitted"</td><td>That action is not part of your role (chapter 3). Ask someone who has it.</td></tr>
+  <tr><td>The office PC (server) is down</td><td>Keep working on paper with the fallback log in <i>docs/EMERGENCY_RESTART_AND_RESTORE.md</i> (date, job, program, sheet, rack, company, who), and enter it once the system is back. The same guide explains how to restart and restore.</td></tr>
+ </table>
+ <div class="tip"><b>Nothing is lost by pressing a button twice.</b> Every save is protected against double clicks and repeated sends: a cut, a delivery or a loan is recorded once. Stock can never go below zero.</div>
+</section>
+
+<section class="chapter">
+ <h2><span class="n">15</span>One-page cheat sheet per person</h2>
+ <div class="two">
+  <div class="card"><h4>Operators: Rahul, Siva, Jishan, Satya</h4><ol><li>Sign in on the laser PC: <code>name@operator</code>.</li><li>Cut the job on the card.</li><li>Click where the sheet came from → <b>Cut done</b>.</li><li>Leftover? Measure, name it, write the name on it.</li><li>Sheet missing? <b>Report a problem</b>, then cut the next job.</li><li>Ruined? <b>Sheet ruined</b> with a reason.</li><li>Stuck? <b>Report a problem</b>.</li><li>Leaving the PC: <b>Switch employee</b>.</li></ol></div>
+  <div class="card"><h4>Office: Aneesh, Jithin, Jaise</h4><ol><li>Morning: dashboard → problems, approvals, Needs attention.</li><li>New job: <b>Add a job</b>, one line per Lantek program.</li><li>Order: ▲ ▼ <b>Top</b> and priority in the <b>Job Queue</b>; <b>Edit</b> a program after a problem.</li><li>Short of sheets: register, borrow, or use a leftover.</li><li>Approve loans and counts.</li><li>Jaise: users, racks, backups.</li></ol></div>
+  <div class="card"><h4>Store: Franklin</h4><ol><li>Delivery: <b>Register new sheets</b>, choose the rack.</li><li>Wrong rack: Stock Movement → <b>Correct</b>.</li><li>Count racks: <b>Stock Count</b>.</li><li>Ask to borrow under <b>Intercompany Loans</b>.</li><li>Watch the low-stock list for reordering.</li></ol></div>
+  <div class="card"><h4>Designers: Amal, Biju, Arun, Kiran</h4><ol><li>Dashboard → <b>My jobs at the laser</b>: progress per job.</li><li>Notice when your job is cut and gone for bending.</li><li>Switch on <b>Alert me in the background</b> in the bell.</li><li>Check stock and leftovers before planning.</li></ol></div>
+  <div class="card"><h4>Owners: Prasad, Naveen</h4><ol><li>Dashboard: sheets cut this week, late jobs, ruined sheets, loans.</li><li><b>Reports</b> for any period, Excel or PDF.</li><li><b>Activity Log</b>: who changed what.</li><li>Read-only: nothing you do changes stock.</li></ol></div>
+  <div class="card"><h4>Accounts: Stemil</h4><ol><li>Dashboard → <b>Downloads</b>: this month's usage, stock on hand.</li><li><b>Reports</b>: day to year.</li><li><b>Intercompany Loans</b>: who owes whom.</li><li>Read-only.</li></ol></div>
+ </div>
+</section>
+</body>
+</html>

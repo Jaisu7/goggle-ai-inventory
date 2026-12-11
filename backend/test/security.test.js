@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{hashPassword,verifyPassword,newToken,tokenHash}from'../src/security.js';
+test('password hashes are salted and verify correctly',async()=>{const a=hashPassword('LongPassword123!'),b=hashPassword('LongPassword123!');assert.notEqual(a,b);assert.equal(await verifyPassword('LongPassword123!',a),true);assert.equal(await verifyPassword('wrong',a),false)});
+test('session tokens are random and hashed',()=>{const a=newToken(),b=newToken();assert.notEqual(a,b);assert.equal(a.length,64);assert.notEqual(tokenHash(a),a);assert.equal(tokenHash(a),tokenHash(a))});
